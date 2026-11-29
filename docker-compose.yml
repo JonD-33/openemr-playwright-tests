@@ -1,0 +1,27 @@
+# A local OpenEMR 7.0.3 with an empty test clinic, for running the tests.
+#   docker compose up -d      start it (the first start installs OpenEMR and takes a few minutes)
+#   docker compose down -v    stop it and throw away all test data
+# Login: admin / pass. These are throwaway local credentials, not secrets.
+services:
+  mysql:
+    image: mariadb:11.4
+    command: ["mariadbd", "--character-set-server=utf8mb4"]
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db:/var/lib/mysql
+  openemr:
+    image: openemr/openemr:7.0.3
+    ports:
+      - "8300:80"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_ROOT_PASS: root
+      MYSQL_USER: openemr
+      MYSQL_PASS: openemr
+      OE_USER: admin
+      OE_PASS: pass
+    depends_on:
+      - mysql
+volumes:
+  db:

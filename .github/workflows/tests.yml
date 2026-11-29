@@ -1,0 +1,48 @@
+name: OpenEMR UI tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start OpenEMR
+        run: docker compose up -d
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Wait for OpenEMR to finish installing
+        run: |
+          for i in $(seq 1 90); do
+            if curl -sf "http://localhost:8300/interface/login/login.php?site=default" | grep -q authUser; then
+              echo "OpenEMR is ready"; exit 0
+            fi
+            sleep 10
+          done
+          docker compose logs openemr | tail -50
+          echo "OpenEMR did not start"; exit 1
+
+      - name: Run tests (Chromium, Firefox, WebKit)
+        run: npm test
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
