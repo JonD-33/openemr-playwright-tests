@@ -13,7 +13,8 @@ export async function ensureTestFeeCode(context: BrowserContext) {
       // The list only searches the code types picked in its filter box.
       await page.locator('select[name="filter[]"]').selectOption({ label: TEST_FEE.codeType });
       await page.locator('input[name=search]').fill(TEST_FEE.code);
-      await page.locator('input[name=go]').click();
+      // The search reloads the page; wait for the new results before reading them.
+      await Promise.all([page.waitForEvent('load'), page.locator('input[name=go]').click()]);
     };
     await search();
     const listed = page.getByRole('cell', { name: TEST_FEE.description, exact: true });
@@ -23,7 +24,7 @@ export async function ensureTestFeeCode(context: BrowserContext) {
     await page.locator('input[name=code]').fill(TEST_FEE.code);
     await page.locator('input[name=code_text]').fill(TEST_FEE.description);
     await page.locator('input[name="fee[standard]"]').fill(TEST_FEE.price);
-    await page.getByText('[Add as New]').click();
+    await Promise.all([page.waitForEvent('load'), page.getByText('[Add as New]').click()]);
     await search();
     await expect(listed.first()).toBeVisible();
   } finally {

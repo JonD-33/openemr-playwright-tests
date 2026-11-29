@@ -46,9 +46,9 @@ export class AppShell {
         await label(path[0]).click();
         for (const step of path.slice(1, -1)) await label(step).hover();
       }
-      await label(last).click({ timeout: 2_000 });
-      await expect(label(last)).toBeHidden({ timeout: 2_000 });
-    }).toPass({ timeout: 20_000 });
+      await label(last).click({ timeout: 5_000 });
+      await expect(label(last)).toBeHidden({ timeout: 5_000 });
+    }).toPass({ timeout: 40_000 });
   }
 
   async searchPatients(text: string) {

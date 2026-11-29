@@ -17,7 +17,12 @@ export class EncounterPage {
   }
 
   async create(category: string, reason: string) {
-    await new AppShell(this.page).openMenu('Patient', 'Visits', 'Create Visit');
+    // On a slow server the new-visit form sometimes doesn't open from the first menu
+    // click, so open it again if it hasn't appeared.
+    await expect(async () => {
+      await new AppShell(this.page).openMenu('Patient', 'Visits', 'Create Visit');
+      await expect(this.encTab.locator('#pc_catid')).toBeVisible({ timeout: 15_000 });
+    }).toPass({ timeout: 60_000 });
     await this.encTab.locator('#pc_catid').selectOption({ label: category });
     await this.encTab.locator('#reason').fill(reason);
     await this.encTab.locator('#saveEncounter').click();

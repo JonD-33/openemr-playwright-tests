@@ -64,4 +64,21 @@ test.describe('Patient registration', () => {
     const results = await app.searchPatients(original.lastName);
     await expect(results.getByText(/Showing 1 to 1 of 1 entries/)).toBeVisible();
   });
+
+  test('Confirm creates the patient whatever ID the pop-up gets (FND-005)', async ({ page, app }) => {
+    void app;
+    test.fail(true, 'Known defect FND-005: when the pop-up ID has a "+" in it, Confirm and Cancel do nothing');
+    const form = new NewPatientPage(page);
+    await form.open();
+    await form.fill(newPatient());
+    await form.makeNextPopupIdUnusable();
+    await form.clickCreate();
+
+    const confirm = form.duplicatePopup.locator('#confirmCreate');
+    await expect(confirm).toBeVisible();
+    expect(await form.dialogId(), 'test setup: the pop-up got an ID with "+"').toContain('e+');
+    await form.waitUntilPopupReady();
+    await confirm.click();
+    await expect.poll(() => form.onNewPatientDashboard(), { timeout: 15_000 }).toBe(true);
+  });
 });

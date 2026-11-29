@@ -65,6 +65,7 @@ Design rules:
 | REG-03 | No first name | "First Name is not valid", nothing saved |
 | REG-04 | No date of birth | Date of birth error, nothing saved |
 | REG-05 | Register someone who already exists | Duplicate pop-up lists the existing patient; Cancel creates nothing |
+| REG-06 | Pop-up given an ID with a "+" in it (forced by fixing the random numbers) | Confirm still creates the patient (known defect FND-005) |
 | SRCH-01 | Search by last name | Exactly one match, with the date of birth |
 | SRCH-02 | Search for a name nobody has | No matches |
 | REM-01 | Woman aged 41 | Mammogram and Pap smear reminders, plus the reminders alert |
@@ -115,4 +116,5 @@ Design rules:
 | Data left by earlier runs (patients, appointments) | Unique names and random future appointment slots |
 | The first OpenEMR start takes several minutes | CI waits up to 15 minutes for the login page |
 | UI timing differs between browsers | Each test runs in all three engines; CI retries a failed test once and keeps a trace |
+| A slow server (like a CI machine) makes buttons respond late | Tests wait for each page's scripts before clicking. The suite is checked with OpenEMR limited to 0.4 CPU, and a test that only passes on retry is treated as a bug to fix (see Stability in TEST_RESULTS.md) |
 | Public demo server not reachable from the build environment | Tests run on a local copy; `OPENEMR_URL` points them elsewhere |

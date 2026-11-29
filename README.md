@@ -7,7 +7,7 @@ End-to-end browser tests for the everyday work of a clinic front desk and exam r
 in, register patients, find them, book appointments, record vitals, charge the visit and
 check the patient's bill, the same way a staff member would.
 
-**25 tests × 3 browser engines (Chromium, Firefox, WebKit) · 75 runs · all passing · 4 OpenEMR defects found and documented**
+**26 tests × 3 browser engines (Chromium, Firefox, WebKit) · 78 runs · all passing · 5 OpenEMR defects found and documented**
 
 ![Patient checkout showing the bill for a visit](docs/screenshots/07-checkout-bill.png)
 
@@ -136,6 +136,7 @@ defects found, are in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 | FND-002 | Clicking "Confirm Create New Patient" while its pop-up is still opening is ignored: an empty pop-up stays and no patient is created | Low |
 | FND-003 | After an appointment is saved, an empty "Available Appointments Calendar" pop-up is left on screen | Low |
 | FND-004 | BMI isn't worked out on the vitals form as you type; it only appears after saving | Low |
+| FND-005 | About 1 in 90 pop-ups gets a broken ID, and then its buttons do nothing (for example Confirm Create New Patient). Found by chasing a test that failed now and then | Medium |
 
 Details, steps to reproduce and root causes are in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 

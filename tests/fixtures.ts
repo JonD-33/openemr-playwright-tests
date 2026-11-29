@@ -17,7 +17,8 @@ export const test = base.extend<Fixtures>({
     const seen: string[] = [];
     page.on('dialog', async (dialog) => {
       seen.push(dialog.message());
-      await dialog.accept();
+      // A dialog can still be opening as the test closes its page; that's not a failure.
+      await dialog.accept().catch(() => {});
     });
     await use(seen);
   },

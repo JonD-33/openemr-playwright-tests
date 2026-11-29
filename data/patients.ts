@@ -47,7 +47,16 @@ export function ageToday(dob: string, today = new Date()): number {
   return age;
 }
 
-/** A date of birth that makes the patient exactly `years` old today (birthday on Jan 1). */
+/**
+ * A date of birth that makes the patient exactly `years` old today. The birthday is a
+ * random day within the last year, so repeated runs don't all share one date of birth
+ * (that would make OpenEMR's duplicate-check list longer with every run).
+ */
 export function dobForAge(years: number, today = new Date()): string {
-  return `${today.getFullYear() - years}-01-01`;
+  const latest = new Date(today.getFullYear() - years, today.getMonth(), today.getDate());
+  const dob = new Date(latest);
+  dob.setDate(dob.getDate() - Math.floor(Math.random() * 360));
+  const iso = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return ageToday(iso(dob), today) === years ? iso(dob) : iso(latest);
 }
