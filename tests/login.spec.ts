@@ -18,6 +18,18 @@ test.describe('Login and session', () => {
     await expect(page).toHaveURL(/login\.php/);
   });
 
+  test('the password is case-sensitive', async ({ page }) => {
+    // The right password with every letter's case flipped ("pass" becomes "PASS").
+    const flipped = [...PASS].map((c) => (c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase())).join('');
+    test.skip(flipped === PASS, 'the password has no letters, so there is no other case to try');
+    const login = new LoginPage(page);
+    await login.goto();
+    await login.login(USER, flipped);
+    await expect(login.error).toBeVisible();
+    await expect(page).toHaveURL(/login\.php/);
+    await expect(page.locator('#anySearchBox')).toHaveCount(0);
+  });
+
   test('unknown user is rejected with the same message', async ({ page }) => {
     const login = new LoginPage(page);
     await login.goto();

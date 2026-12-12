@@ -7,7 +7,7 @@ End-to-end browser tests for the everyday work of a clinic front desk and exam r
 in, register patients, find them, book appointments, record vitals, charge the visit and
 check the patient's bill, the same way a staff member would.
 
-**26 tests × 3 browser engines (Chromium, Firefox, WebKit) · 78 runs · all passing · 5 OpenEMR defects found and documented**
+**27 tests × 3 browser engines (Chromium, Firefox, WebKit) · 81 runs · all passing · 5 OpenEMR defects found and documented**
 
 ![Patient checkout showing the bill for a visit](docs/screenshots/07-checkout-bill.png)
 
@@ -32,7 +32,7 @@ Register patient → Book appointment → Visit (vitals) → Charge the visit (f
 | Wrong BMI category on the chart | Weight and height produce the right BMI and BMI category after saving |
 | Charges that never reach the bill | A charged service appears on checkout at the price in the fee schedule, times the quantity |
 | Balances that don't add up | Paying in full leaves a balance of $0.00 on the receipt |
-| Unauthorised access to patient data | Pages can't be reached without logging in, and logging out ends the session |
+| Unauthorised access to patient data | Pages can't be reached without logging in, a password typed in the wrong case is refused, and logging out ends the session |
 
 ## Screenshots
 

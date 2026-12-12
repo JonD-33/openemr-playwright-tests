@@ -35,7 +35,7 @@ and checked out, and that patient data can't be reached without logging in.
 | End-to-end workflow testing | Register → schedule → vitals → fee sheet → checkout |
 | Equivalence partitioning | Clinical reminders: woman 40+, man 40+, child |
 | Boundary / category testing | BMI categories: underweight, normal, overweight, obese |
-| Negative testing | Missing required fields, wrong password, unknown user, no session |
+| Negative testing | Missing required fields, wrong password, password in the wrong case, unknown user, no session |
 | Error guessing | Duplicate patient, unpaid balance, quantity greater than 1 |
 | Cross-browser testing | Every test in Chromium, Firefox and WebKit |
 | Defect-locking tests | Confirmed defects are kept as `test.fail()` tests |
@@ -60,6 +60,7 @@ Design rules:
 | LOG-03 | Unknown user | Same message as a wrong password (doesn't reveal which users exist) |
 | LOG-04 | Open the app without logging in | No patient menu or search; access refused |
 | LOG-05 | Log out, then open the app | Login required again |
+| LOG-06 | Right password typed in the wrong case ("PASS" for "pass") | "Invalid username or password", no access (passwords are case-sensitive) |
 | REG-01 | Register a patient | Dashboard shows the name, date of birth and correct age |
 | REG-02 | No last name | "Last Name is not valid", nothing saved |
 | REG-03 | No first name | "First Name is not valid", nothing saved |

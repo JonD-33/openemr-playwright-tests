@@ -4,22 +4,22 @@
 
 | Item | Value |
 |---|---|
-| Date | 2026-11-29 |
+| Date | 2026-12-12 |
 | System under test | OpenEMR 7.0.3 in Docker, with MariaDB 11.4, empty clinic (no demo data) |
 | Test tool | Playwright 1.65.1, one worker |
-| Result | **78 of 78 runs passed** (26 tests × 3 browser engines) in 10.3 minutes, with no retries |
+| Result | **81 of 81 runs passed** (27 tests × 3 browser engines) on GitHub Actions |
 | Expected failures | 9 runs (3 tests × 3 engines) are known-defect tests marked `test.fail()`; they count as passed while the defect is there |
 
 | Workflow | Tests | Chromium | Firefox | WebKit |
 |---|---|---|---|---|
-| Login and session | 5 | 5 | 5 | 5 |
+| Login and session | 6 | 6 | 6 | 6 |
 | Patient registration | 6 | 6 | 6 | 6 |
 | Finding a patient | 2 | 2 | 2 | 2 |
 | Preventive care reminders | 3 | 3 | 3 | 3 |
 | Scheduling | 2 | 2 | 2 | 2 |
 | Vitals and BMI | 5 | 5 | 5 | 5 |
 | Billing | 3 | 3 | 3 | 3 |
-| **Total** | **26** | **26** | **26** | **26** |
+| **Total** | **27** | **27** | **27** | **27** |
 
 The same suite runs on GitHub Actions on every push (see the badge on the README).
 
